@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Liturgia Diária - Organização</title>
+</head>
+
+<body>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll(".flash").forEach(el => el.style.display = "none");
+        }, 4000);
+    </script>
+
+
+    <div class="container">
+        <header>
+            <h1>Liturgia <span>Diária</span></h1>
+            <p>{{ liturgia.data }}</p>
+            <form method="POST" class="search-form">
+                <input type="date" name="data" value="{{ data_atual }}">
+                <button type="submit">Atualizar</button>
+            </form>
+        </header>
+
+        {% if liturgia %}
+        <div class="status-bar">
+            <div class="cor-box {{ liturgia.cor | lower }}"></div>
+            <div>
+                <h2>{{ liturgia.liturgia }}</h2>
+                <span>Cor: <strong>{{ liturgia.cor }}</strong></span>
+            </div>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <h3>Missal Romano (Orações)</h3>
+
+                <div class="info-group">
+                    <label>Coleta</label>
+                    <p>{{ liturgia.oracoes.coleta }}</p>
+                </div>
+
+                <div class="info-group">
+                    <label>Oferendas</label>
+                    <p>{{ liturgia.oracoes.oferendas }}</p>
+                </div>
+
+                <div class="info-group">
+                    <label>Comunhão</label>
+                    <p>{{ liturgia.oracoes.comunhao }}</p>
+                </div>
+
+                <div class="antifona-box">
+                    <strong>Antífona de Entrada:</strong>
+                    <p>{{ liturgia.antifonas.entrada }}</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>Lecionário (Leituras)</h3>
+
+                {% for leitura in liturgia.leituras.primeiraLeitura %}
+                <div class="reading-item">
+                    <h2>1a LEITURA</h2>
+                    <span class="ref">{{ leitura.referencia }}</span>
+                    <details>
+                        <summary>Leitura completa!</summary>
+                        <p><strong>{{ leitura.titulo }}</strong></p>
+                        <div class="text-liturgy">{{ leitura.texto }}</div>
+                    </details>
+                </div>
+                {% endfor %}
+
+                {% for salmo in liturgia.leituras.salmo %}
+                <div class="reading-item salmo">
+                    <h2>SALMO</h2>
+                    <span class="ref">{{ salmo.referencia }}</span>
+                    <details>
+                        <summary>Salmo completo!</summary>
+                        <p class="refrao">R: {{ salmo.refrao }}</p>
+                        <div class="text-liturgy">{{ salmo.texto | replace('\n', '<br>') | safe }}</div>
+                    </details>
+                </div>
+                {% endfor %}
+
+                {% for leitura in liturgia.leituras.segundaLeitura %}
+                <div class="reading-item">
+                    <h2>2a LEITURA</h2>
+                    <span class="ref">{{ leitura.referencia }}</span>
+                    <details>
+                        <summary>Leitura completa!</summary>
+                        <p><strong>{{ leitura.titulo }}</strong></p>
+                        <div class="text-liturgy">{{ leitura.texto }}</div>
+                    </details>
+                </div>
+                {% endfor %}
+
+                {% for ev in liturgia.leituras.evangelho %}
+                <div class="reading-item">
+                    <h2>EVANGELHO</h2>
+                    <span class="ref">{{ ev.referencia }}</span>
+                    <details>
+                        <summary>Evangelho completo!</summary>
+                        <p><strong>{{ ev.titulo | safe }}</strong></p>
+                        <div class="text-liturgy">{{ ev.texto }}</div>
+                    </details>
+                </div>
+                {% endfor %}
+            </section>
+        </div>
+        {% endif %}
+    </div>
+</body>
+
+</html>

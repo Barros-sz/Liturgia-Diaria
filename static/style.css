@@ -1,0 +1,248 @@
+/*1. VARIÁVEIS GERAIS
+   ========================================================================== */
+:root {
+
+    /* Cores Litúrgicas Essenciais */
+    --roxo: #4b0082;
+    --verde: #2d5a27;
+    --vermelho: #b22222;
+    --branco: #f5f5f5;
+
+    --bg-marmore: #f8f9fa;/* Fundo principal */
+    --bg-card: #ffffff;/* Fundo das leituras */
+    --bg-antifona: #fdf8e4;/* Fundo para destaques */
+    --bg-detalhe: #f1f3f5;/* Fundo suave para referências */
+
+    /* Textos e Bordas*/
+    --text-principal: #2c3e50;/* Chumbo clássico, mais legível que preto */
+    --text-secundario: #5d6d7e;/* Subtítulos */
+    --border-classic: #dcdde1;/* Bordas suaves */
+
+    /* Destaques (Inovação + Sacro) */
+    --ouro-romano: #c5a059;/* Dourado litúrgico/clássico para botões */
+    --ouro-escuro: #a68546;/* Dourado para efeito hover */
+    --azul-celeste: #2980b9;/* Para os refrões */
+    --vermelho-sangue: #c0392b;/* Para referências bíblicas */
+}
+
+/*. MENSAGENS DE ERRO: */
+.flash-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.flash {
+    color: var(--bg-marmore);
+    background: var(--text-principal);
+    padding: 15px 25px;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    border-left: 6px solid var(--ouro-romano);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+
+
+/*2. BASE
+   ========================================================================== */
+body {
+    background-color: var(--bg-marmore);
+    color: var(--text-principal);
+    font-family: 'Lora', 'Georgia', 'Segoe UI', serif;
+    margin: 0;
+    line-height: 1.6;
+    
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+/*3. HEADER
+   ========================================================================== */
+header {
+    text-align: center;
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border-classic);
+    margin-bottom: 2rem;
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 1.5rem;
+}
+
+.search-form input[type="date"] {
+    padding: 12px;
+    border: 1px solid var(--border-classic);
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text-principal);
+    outline: none;
+    cursor: pointer;
+    background: var(--bg-marmore);
+}
+
+.search-form button {
+    padding: 12px 25px;
+    background-color: var(--ouro-romano);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-form button:hover {
+    background-color: var(--ouro-escuro);
+}
+
+/*4. LAYOUT PRINCIPAL
+   ========================================================================== */
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-card);
+    padding: 15px 25px;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+    border-left: 6px solid var(--ouro-romano);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.cor-box {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-marmore);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cor-box.roxo {
+    background-color: var(--roxo);
+}
+
+.cor-box.verde {
+    background-color: var(--verde);
+}
+
+.cor-box.vermelho {
+    background-color: var(--vermelho);
+}
+
+.cor-box.branco {
+    background-color: var(--branco);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 2rem;
+}
+
+.card {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-classic);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+}
+
+/*5. TEXTOS DA LITURGIA
+   ========================================================================== */
+h3 {
+    border-bottom: 2px solid var(--bg-detalhe);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 0.95rem;
+    color: var(--text-secundario);
+    margin-top: 0;
+}
+
+.info-group {
+    margin-bottom: 15px;
+}
+
+.info-group label {
+    font-weight: bold;
+    color: var(--text-principal);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.reading-item {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-classic);
+}
+
+.reading-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.ref {
+    background: var(--bg-detalhe);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: bold;
+    color: var(--vermelho-sangue);
+    font-size: 0.9rem;
+}
+
+.refrao {
+    font-weight: bold;
+    color: var(--azul-celeste);
+    margin: 15px 0;
+    font-style: italic;
+}
+
+.text-liturgy {
+    font-size: 1.1rem;
+    text-align: justify;
+    color: var(--text-principal);
+}
+
+.antifona-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--bg-antifona);
+    border-radius: 4px;
+    border-left: 4px solid var(--ouro-romano);
+    font-style: italic;
+    color: var(--text-principal);
+}
+
+/* 6. RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

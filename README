@@ -1,0 +1,27 @@
+ Liturgia Diária
+Projeto desenvolvido por Felipe Barros durante o curso Técnico em Desenvolvimento de Sistemas do SENAI.
+
+ Descrição
+O Liturgia Diária é uma aplicação web criada para consultar e exibir a liturgia católica de forma organizada e acessível. O sistema consome dados de uma API externa e apresenta informações como:
+Data da liturgia
+Cor litúrgica
+Orações (Coleta, Oferendas e Comunhão)
+Leituras (1ª leitura, Salmo, 2ª leitura e Evangelho)
+Antífonas
+O usuário pode visualizar automaticamente a liturgia do dia atual ou selecionar uma data específica para consulta.
+
+ Tecnologias Utilizadas
+Python
+Flask
+HTML5
+CSS3
+Consumo de API com requests
+
+ Objetivos do Projeto
+Este projeto teve como objetivo aplicar na prática os conhecimentos adquiridos no curso técnico, incluindo:
+Criação de aplicações web com Flask
+Integração com API externa
+Manipulação de dados em JSON
+Renderização dinâmica com templates (Jinja2)
+Desenvolvimento de layout responsivo
+Organização de código backend e frontend
